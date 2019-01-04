@@ -47,7 +47,21 @@ typescript의 컴파일 설정에 관한 부분으로 가장 중요하다.
 
 크게 4부분으로 나뉜다.
 
-1. 기본 설정
+1. 기본 설정 (중요)
 2. 타입 체크 설정
 3. 모듈 해상도 설정
 4. 소스맵 설정
+
+#### 기본 옵션
+
+```
+{
+    "compilerOptions": {
+        "target": "es5",        // 결과물의 ecmascript 버전
+        "module": "umd",        // 결과물의 모듈화 방법
+        "lib": ["dom"],         // 결과물에 포함할 library
+        "outDir" "dist",        // 결과물이 저장될 relative path
+
+    }
+}
+```
