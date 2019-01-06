@@ -60,7 +60,9 @@ typescript의 컴파일 설정에 관한 부분으로 가장 중요하다.
         "target": "es5",        // 결과물의 ecmascript 버전
         "module": "umd",        // 결과물의 모듈화 방법
         "lib": ["dom"],         // 결과물에 포함할 library
-        "outDir" "dist",        // 결과물이 저장될 relative path
+        "types" ["node"],       // 컴파일에 포함될 module
+        "outDir": "dist",       // 결과물이 저장될 relative path
+        "baseUrl": "src",       // import 구문 사용시 모듈을 찾기 시작하는 위치
 
     }
 }
