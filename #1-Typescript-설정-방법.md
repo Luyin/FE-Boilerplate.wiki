@@ -4,6 +4,9 @@ npm install --save-dev typescript
 ```
 # 커맨드 라인 툴
 ```
+// -init 옵션은 defaullt tsconfig.json 파일을 생성해 준다.
+tsc -init
+
 // -p 옵션은 컴파일에 사용할 tsconfig 파일을 선택할 수 있게 해준다.
 tsc -p ./config/typescript/tsconfig.prod.json
 ```
@@ -101,7 +104,7 @@ typescript의 컴파일 설정에 관한 부분으로 가장 중요하다.
        "removeComments": true,              // 주석 삭제 유무
        "noEmit": true,                      // 컴파일 실패 시 결과물 생성 유무
        "inlineSourceMap": true,             // 전체 소스맵을 하나의 파일로 묶을지 유무
-       "inlineSources": true,               // 소스맵을 소스에 포함시킬지 유무
+       "inlineSources": true,               // 소스맵을 소스코드에 함께 포함시킬 지 유무
     }
 }
 ```
