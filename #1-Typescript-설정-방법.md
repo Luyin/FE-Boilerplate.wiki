@@ -116,10 +116,10 @@ typescript의 컴파일 설정에 관한 부분으로 가장 중요하다.
 # 모듈의 검색
 typescript에서 모듈을 찾을 때, 조건에 따라 다음과 같은 경로에서 검색한다.
 
-1. Source Code의 현재 위치
-2 compilerOptions에 types 또는 typeRoots 옵션 사용 유무에 따라 나뉨.
-    2.1 옵션을 사용하지 않았을 경우
-       * node_modules/@types 아래에서 검색
-    2.1 옵션을 사용했을 경우
-       * compilerOptions.typeRoots 로 지정한 위치에서 검색
-       * node_modules/@types 아래에서 compilerOptions.types 로 지정한 모듈
+* Source Code의 현재 위치
+* compilerOptions에 types 또는 typeRoots 옵션 사용 유무에 따라 나뉨.
+    * 옵션을 사용하지 않았을 경우
+        * node_modules/@types 아래에서 검색
+    * 옵션을 사용했을 경우
+        * compilerOptions.typeRoots 로 지정한 위치에서 검색
+        * node_modules/@types 아래에서 compilerOptions.types 로 지정한 모듈만 검색 가능
