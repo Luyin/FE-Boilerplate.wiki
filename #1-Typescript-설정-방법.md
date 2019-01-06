@@ -19,6 +19,9 @@ tsconfig.json의 기본 구조에 대해서 다루어 본다.
     * 컴파일 대상의 파일들을 지정한다.
 * exclude
     * 컴파일에 배제할 대상들을 지정한다.
+
+> include, exclude, baseUrl 에서 사용하는 relative path는 tsconfig.json 파일 위치를 root 경로로 사용한다.
+
 ```javascript
 // tsconfig.json
 {
@@ -48,10 +51,10 @@ typescript의 컴파일 설정에 관한 부분으로 가장 중요하다.
 크게 4부분으로 나뉜다.
 
 1. 컴파일 관련 설정 (중요)
-2. 타입 체크 설정
-3. 소스맵 설정
+2. 타입 체크 관련 설정
+3. 디버깅 관련 설정
 
-#### 기본 옵션
+#### 컴파일 관련 옵션
 
 ```
 {
@@ -67,7 +70,7 @@ typescript의 컴파일 설정에 관한 부분으로 가장 중요하다.
 }
 ```
 
-#### 타입 체크 설정
+#### 타입 체크 관련 설정
 
 활성화 시, 컴파일 타임에 에러가 발생한다.
 ```
@@ -75,12 +78,30 @@ typescript의 컴파일 설정에 관한 부분으로 가장 중요하다.
     "compilerOptions": {
        "strict": true,                       // All 타입 체크 옵션 On/Off 
        "noImplicitAny": true,                // any 타입 사용 금지
+       "noUnusedLocals": true,               // 지역 변수 미사용시 error
+       "noUnusedParameters": true,           // 함수 파라미터 미사용시 error
+       "noImplicitReturns": true,            //함수에 리턴이 없을시 error
+       "noFallthroughCasesInSwitch" : true,  // switch 문에 문제가 있을시 error
        "strictNullChecks": true,             // null 과 undefined 를 엄격하게 구분
        "strictFunctionTypes": true,          // ?????
        "strictBindCallApply": true,          // bind, call, apply를 사용하더라도 원래 함수의 parameter 유효성 체크한다.
        "strictPropertyInitialization": true, // class 필드의 초기화 유무 엄격하게 확인
        "noImplicitThis": true,               // this의 명시적 타입을 체크
        "alwaysStrict": true,                 // All 타입 체크를 수행하고 모든 SourceCode에 use strict 을 삽입한다.
+    }
+}
+```
+
+#### 디버깅 관련 설정
+```
+{
+    "compilerOptions": {
+       "sourceMap": true,                   // '.map' 파일 생성 유무
+       "declarationMap": true,              // 'd.ts' 파일에 대한 소스맵 생성 유무
+       "removeComments": true,              // 주석 삭제 유무
+       "noEmit": true,                      // 컴파일 실패 시 결과물 생성 유무
+       "inlineSourceMap": true,             // 전체 소스맵을 하나의 파일로 묶을지 유무
+       "inlineSources": true,               // 소스맵을 소스에 포함시킬지 유무
     }
 }
 ```
