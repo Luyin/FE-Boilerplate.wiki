@@ -16,6 +16,9 @@ json 파일을 사용 한다.
 ## 기본 구조
 tsconfig.json의 기본 구조에 대해서 다루어 본다.
 
+* extends
+    * tsconfig.json 파일을 합성해 준다.
+    * tsconfig를 base, dev, prod 버전으로 구분해서 사용할때 사용한다. 
 * compilerOptions(중요)
     * 컴파일 옵션에 대해서 다룬다.
 * include
@@ -28,6 +31,7 @@ tsconfig.json의 기본 구조에 대해서 다루어 본다.
 ```javascript
 // tsconfig.json
 {
+    "extends": "./tsconfig.base"
     "compilerOptions": {
         "target": "es5",
         "module": "umd",
