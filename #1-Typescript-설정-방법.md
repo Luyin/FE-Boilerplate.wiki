@@ -47,10 +47,9 @@ typescript의 컴파일 설정에 관한 부분으로 가장 중요하다.
 
 크게 4부분으로 나뉜다.
 
-1. 기본 설정 (중요)
+1. 컴파일 관련 설정 (중요)
 2. 타입 체크 설정
-3. 모듈 해상도 설정
-4. 소스맵 설정
+3. 소스맵 설정
 
 #### 기본 옵션
 
@@ -62,8 +61,8 @@ typescript의 컴파일 설정에 관한 부분으로 가장 중요하다.
         "outDir": "dist",       // 결과물이 저장될 relative path
         "baseUrl": "src",       // import 구문 사용시 모듈을 찾기 시작하는 위치
         "lib": ["dom"],         // 컴파일에 포함될 library
-        "types" ["node"],       // 컴파일에 포함될 module
-
+        "types": ["node"],      // 컴파일에 포함될 module
+        "esModuleInterop": true // babel, webpack과 런타임 동일한 동작을 위한 설정
     }
 }
 ```
@@ -76,10 +75,10 @@ typescript의 컴파일 설정에 관한 부분으로 가장 중요하다.
     "compilerOptions": {
        "strict": true,                       // All 타입 체크 옵션 On/Off 
        "noImplicitAny": true,                // any 타입 사용 금지
-       "strictNullChecks": true,             // null 과 undefined 를 구분한다.
+       "strictNullChecks": true,             // null 과 undefined 를 엄격하게 구분
        "strictFunctionTypes": true,          // ?????
        "strictBindCallApply": true,          // bind, call, apply를 사용하더라도 원래 함수의 parameter 유효성 체크한다.
-       "strictPropertyInitialization": true, // class의 Property 초기화 유무 확인
+       "strictPropertyInitialization": true, // class 필드의 초기화 유무 엄격하게 확인
        "noImplicitThis": true,               // this의 명시적 타입을 체크
        "alwaysStrict": true,                 // All 타입 체크를 수행하고 모든 SourceCode에 use strict 을 삽입한다.
     }
