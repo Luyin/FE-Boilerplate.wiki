@@ -11,9 +11,9 @@ tsc -init
 tsc -p ./config/typescript/tsconfig.prod.json
 ```
 # 설정 파일 설명
-json 파일을 사용 한다.
+기본 설정 파일은 프로젝트 tsconfig.json 이다.
 
-## 기본 구조
+## 설정 파일 기본 구조
 tsconfig.json의 기본 구조에 대해서 다루어 본다.
 
 * extends
@@ -26,7 +26,7 @@ tsconfig.json의 기본 구조에 대해서 다루어 본다.
 * exclude
     * 컴파일에 배제할 대상들을 지정한다.
 
-> include, exclude, baseUrl 에서 사용하는 relative path는 tsconfig.json 파일 위치를 root 경로로 사용한다.
+> include, exclude, compilerOptions.baseUrl 에서 사용하는 relative path는 tsconfig.json 파일 위치를 root 경로로 사용한다.
 
 ```javascript
 // tsconfig.json
@@ -51,7 +51,7 @@ tsconfig.json의 기본 구조에 대해서 다루어 본다.
     ]
   }
 ```
-## 상세 구조
+## 설정 파일 상세 구조
 ### compilerOptions
 typescript의 컴파일 설정에 관한 부분으로 가장 중요하다.
 
@@ -114,12 +114,14 @@ typescript의 컴파일 설정에 관한 부분으로 가장 중요하다.
 ```
 
 # 모듈의 검색
-typescript에서 모듈을 찾을 때, 조건에 따라 다음과 같은 경로에서 검색한다.
+typescript에서 모듈을 검색할 때, 아래의 조건에 따라 해당 경로에서 검색한다.
 
 * Source Code의 현재 위치
 * compilerOptions에 types 또는 typeRoots 옵션 사용 유무에 따라 나뉨.
     * 옵션을 사용하지 않았을 경우
         * node_modules/@types 아래에서 검색
     * 옵션을 사용했을 경우
-        * compilerOptions.typeRoots 로 지정한 위치에서 검색
-        * node_modules/@types 아래에서 compilerOptions.types 로 지정한 모듈만 검색 가능
+        * compilerOptions.typeRoots 사용한 경우
+              * typeRoots로 지정한 경로에서 검색
+        * compilerOptions.types 사용한 경우
+              * node_modules/@types 아래에서 types으로 지정한 모듈만 검색 가능
