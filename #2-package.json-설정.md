@@ -1,11 +1,23 @@
 NPM에서 Package내부에서 사용하는 모듈들의 읜존성을 명시할 때 ```package.json``` ```package-lock.json```을 사용한다.
 
 ## 자주 사용하는 명령어
+[참조사이트](https://www.zerocho.com/category/NodeJS/post/58285e4840a6d700184ebd87)
+
+### 설치 관련
+* ```npm init``` 패키지 파일 생성
 * ```npm install --save-dev MODULE```
 * ```npm install --save MODULE```
 * ```npm install --save MODULE@VERSION```
-* ```npm ls```
-* ```npm outdated```
+* ```npm update``` 설치한 패키지 업데이트
+
+### 조회 관련
+* ```npm ls``` node_modules에 설치된 패키지 확인
+* ```npm outdated```최신 버전 패키지 확인
+
+### 실행 관련
+* ```npm start``` start 스크립트 실행
+* ```npm test``` test 스크립트 실행
+* ```npm run xxx``` 사용자가 추가한 스크립트 실행
 
 ## 버전 명시 방법
 * ```~version``` ~(틸드) 입력한 마지막 자리 내에서 최신버전을 가져온다.
