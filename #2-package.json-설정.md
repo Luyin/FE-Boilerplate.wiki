@@ -54,6 +54,7 @@ A를 설치하면 B,C 모두 설치 된다. 그런데 C 모듈에 대한 버전�
 ### dependencies
 - 실행에 필요한 모듈들이 추가된다.
   - 외부에서 해당 패키지를 npm install 하여, 사용할때 필요한 모듈들
+  - 실행시에 소스코드 내부에서 import 하여 사용하는 모듈들
 - ```npm install --save```로 설치시 package.json에 추가된다.
 
 ### devDependencies
