@@ -59,5 +59,6 @@ A를 설치하면 B,C 모두 설치 된다. 그런데 C 모듈에 대한 버전�
 ### devDependencies
 - 개발에 필요한 모듈들이 추가된다. (트랜스파일, 테스트)
 - ```npm install --save-dev```로 설치시 package.json에 추가된다.
+- ```npm install --production```로 설치시 설치되지 않는다.
 
 
