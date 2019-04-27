@@ -48,3 +48,16 @@ A를 설치하면 B,C 모두 설치 된다. 그런데 C 모듈에 대한 버전�
  
 1. 패키지 잠금에 의해 설명된 모듈 트리가 재생산됩니다. resolved에서 사용 가능한 경우 참조된 특정 파일을 사용하여 파일에 설명된 구조를 재현합니다. 그렇지 않은 경우 version을 사용하여 정상적인 패키지 버전으로 회귀하게 됩니다.
 2. 트리가 이동하고 누락된 종속성이 일반적인 방식으로 설치됩니다.
+
+## ```dependencies``` 와 ```devDependencies```의 차이
+
+### dependencies
+- 실행에 필요한 모듈들이 추가된다.
+  - 외부에서 해당 패키지를 npm install 하여, 사용할때 필요한 모듈들
+- ```npm install --save```로 설치시 package.json에 추가된다.
+
+### devDependencies
+- 개발에 필요한 모듈들이 추가된다. (트랜스파일, 테스트)
+- ```npm install --save-dev```로 설치시 package.json에 추가된다.
+
+
